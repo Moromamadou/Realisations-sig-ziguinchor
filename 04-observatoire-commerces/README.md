@@ -425,6 +425,61 @@ erDiagram
 
 ## 08. Administration PostgreSQL/PostGIS
 
+
+
+### Création de la base
+
+Nom de la base de données :
+
+`sig_commerces_ziguinchor`
+
+```sql
+CREATE DATABASE sig_commerces_ziguinchor;
+```
+
+Après connexion à la nouvelle base :
+
+```sql
+CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+```
+
+### Organisation des schémas
+
+```sql
+CREATE SCHEMA IF NOT EXISTS referentiels;
+CREATE SCHEMA IF NOT EXISTS nomenclatures;
+CREATE SCHEMA IF NOT EXISTS patrimoine;
+CREATE SCHEMA IF NOT EXISTS collecte;
+CREATE SCHEMA IF NOT EXISTS qualite;
+CREATE SCHEMA IF NOT EXISTS statistiques;
+CREATE SCHEMA IF NOT EXISTS integration;
+```
+
+| Schéma | Fonction |
+|---|---|
+| referentiels | Commune, quartiers, voirie, bâtiments |
+| nomenclatures | Catégories et sous-catégories |
+| patrimoine | Référentiel commercial central |
+| collecte | Campagnes, enquêteurs, relevés, photos |
+| qualite | Anomalies et historique |
+| statistiques | Vues et indicateurs |
+| integration | Données intermédiaires à contrôler |
+
+### Importation des données géographiques
+
+Les couches sources seront importées depuis QGIS
+dans le schéma `referentiels`.
+
+Les opérations comprendront :
+
+1. Vérification du système de coordonnées source.
+2. Contrôle de la structure attributaire.
+3. Transformation vers EPSG:32628.
+4. Importation dans PostgreSQL/PostGIS.
+5. Création des clés primaires.
+6. Création des index spatiaux.
+7. Vérification des géométries importées.
 ### Connexion de QGIS à PostgreSQL/PostGIS
 
 La connexion entre QGIS et la base de données spatiale
@@ -491,61 +546,6 @@ commerciales.
 - Optimiser les requêtes spatiales grâce à l'indexation.
 - Préparer les données nécessaires aux analyses spatiales.
 - Faciliter l'exploitation des référentiels dans QGIS et QField.
-
-
-### Création de la base
-
-Nom de la base de données :
-
-`sig_commerces_ziguinchor`
-
-```sql
-CREATE DATABASE sig_commerces_ziguinchor;
-```
-
-Après connexion à la nouvelle base :
-
-```sql
-CREATE EXTENSION IF NOT EXISTS postgis;
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
-```
-
-### Organisation des schémas
-
-```sql
-CREATE SCHEMA IF NOT EXISTS referentiels;
-CREATE SCHEMA IF NOT EXISTS nomenclatures;
-CREATE SCHEMA IF NOT EXISTS patrimoine;
-CREATE SCHEMA IF NOT EXISTS collecte;
-CREATE SCHEMA IF NOT EXISTS qualite;
-CREATE SCHEMA IF NOT EXISTS statistiques;
-CREATE SCHEMA IF NOT EXISTS integration;
-```
-
-| Schéma | Fonction |
-|---|---|
-| referentiels | Commune, quartiers, voirie, bâtiments |
-| nomenclatures | Catégories et sous-catégories |
-| patrimoine | Référentiel commercial central |
-| collecte | Campagnes, enquêteurs, relevés, photos |
-| qualite | Anomalies et historique |
-| statistiques | Vues et indicateurs |
-| integration | Données intermédiaires à contrôler |
-
-### Importation des données géographiques
-
-Les couches sources seront importées depuis QGIS
-dans le schéma `referentiels`.
-
-Les opérations comprendront :
-
-1. Vérification du système de coordonnées source.
-2. Contrôle de la structure attributaire.
-3. Transformation vers EPSG:32628.
-4. Importation dans PostgreSQL/PostGIS.
-5. Création des clés primaires.
-6. Création des index spatiaux.
-7. Vérification des géométries importées.
 
 ### Création de la table principale
 
