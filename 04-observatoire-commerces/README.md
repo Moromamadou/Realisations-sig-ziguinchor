@@ -425,6 +425,74 @@ erDiagram
 
 ## 08. Administration PostgreSQL/PostGIS
 
+### Connexion de QGIS à PostgreSQL/PostGIS
+
+La connexion entre QGIS et la base de données spatiale
+`sig_commerces_ziguinchor` est configurée afin de permettre
+l'exploitation, l'intégration et l'actualisation des données
+géographiques depuis l'environnement SIG Desktop.
+
+| Paramètre | Configuration |
+|---|---|
+| SGBD | PostgreSQL/PostGIS |
+| Serveur | localhost |
+| Port | 5432 |
+| Base de données | sig_commerces_ziguinchor |
+| Client SIG | QGIS Desktop |
+| Environnement | Local |
+
+<div align="center">
+
+<img src="illustrations/01-connexion-qgis-postgresql.png" width="75%" alt="Configuration de la connexion QGIS à PostgreSQL">
+
+<p><em>Figure 1 — Configuration de la connexion entre QGIS et la base de données PostgreSQL/PostGIS.</em></p>
+
+</div>
+
+---
+
+### Intégration des référentiels géographiques dans PostGIS
+
+L'intégration des données géographiques est réalisée
+à l'aide du gestionnaire de bases de données de QGIS.
+
+La couche vectorielle des bâtiments est destinée au
+schéma `referentiels`, afin de centraliser les données
+géographiques nécessaires au recensement des activités
+commerciales.
+
+#### Paramètres d'importation
+
+| Paramètre | Configuration |
+|---|---|
+| Couche source | building |
+| Schéma de destination | referentiels |
+| Table de destination | batiment |
+| Clé primaire | id |
+| Colonne géométrique prévue | geom |
+| SCR source affiché | EPSG:4326 — WGS 84 |
+| SCR cible | EPSG:32628 — WGS 84 / UTM zone 28N |
+| Index spatial | Activé |
+| Outil | Gestionnaire BD de QGIS |
+
+<div align="center">
+
+<img src="illustrations/02-import-batiments-postgis.png" width="75%" alt="Importation des bâtiments dans PostGIS">
+
+<p><em>Figure 2 — Paramétrage de l'importation de la couche des bâtiments dans le schéma referentiels, avec reprojection et création d'un index spatial.</em></p>
+
+</div>
+
+#### Objectifs techniques
+
+- Centraliser les référentiels géographiques dans PostGIS.
+- Harmoniser les systèmes de coordonnées.
+- Garantir l'identification unique des entités.
+- Optimiser les requêtes spatiales grâce à l'indexation.
+- Préparer les données nécessaires aux analyses spatiales.
+- Faciliter l'exploitation des référentiels dans QGIS et QField.
+
+
 ### Création de la base
 
 Nom de la base de données :
