@@ -54,7 +54,7 @@ et un dispositif d'acquisition mobile QField.
 | Programmation | SQL, PL/pgSQL, Python |
 | Projection de travail | WGS 84 / UTM zone 28N |
 | Code EPSG | 32628 |
-| État du projet | En cours de développement |
+| État du projet |Terminer |
 
 ---
 
